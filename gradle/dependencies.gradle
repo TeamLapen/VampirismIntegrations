@@ -8,4 +8,8 @@ configurations {
 dependencies {
     implementation(accessTransformers(interfaceInjectionData("de.teamlapen.faction:FactionApi:${factionapi_version}")))
     implementation(accessTransformers(interfaceInjectionData("de.teamlapen.vampirism:Vampirism:${vampirism_version}")))
+
+    for (def integration in integrations) {
+        implementation(integration.artifact)
+    }
 }
