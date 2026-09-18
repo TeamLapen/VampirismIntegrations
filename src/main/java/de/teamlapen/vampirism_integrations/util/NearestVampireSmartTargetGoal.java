@@ -1,8 +1,10 @@
 package de.teamlapen.vampirism_integrations.util;
 
-import de.teamlapen.vampirism.api.VReference;
-import de.teamlapen.vampirism.api.VampirismAPI;
-import de.teamlapen.vampirism.util.TotemHelper;
+import de.teamlapen.faction.api.factions.IFaction;
+import de.teamlapen.faction.api.factions.IFactionPredicate;
+import de.teamlapen.faction.common.factions.FactionPredicates;
+import de.teamlapen.faction.common.util.TotemHelper;
+import de.teamlapen.vampirism.common.core.ModFactions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -15,13 +17,13 @@ public class NearestVampireSmartTargetGoal extends NearestAttackableTargetGoal<P
     private boolean insideVampireVillage;
 
     public NearestVampireSmartTargetGoal(PathfinderMob creature, boolean checkSight, boolean onlyNearby) {
-        super(creature, PathfinderMob.class, 10, checkSight, onlyNearby, VampirismAPI.factionRegistry().getPredicate(VReference.HUNTER_FACTION, false, true, false, false, VReference.VAMPIRE_FACTION));
+        super(creature, PathfinderMob.class, 10, checkSight, onlyNearby, IFactionPredicate.builder(ModFactions.VAMPIRE).targetFaction(ModFactions.HUNTER).build());
     }
 
     @Override
     public boolean canUse() {
         if (mob.tickCount % 32 == 0 && mob.level() instanceof ServerLevel serverLevel) {
-            this.insideVampireVillage = TotemHelper.getTotemNearPos(serverLevel, mob.blockPosition(), true).map(totem -> totem.getControllingFaction() == VReference.VAMPIRE_FACTION).orElse(false);
+            this.insideVampireVillage = TotemHelper.getTotemNearPos(serverLevel, mob.blockPosition(), true).map(totem -> IFaction.is(totem.getControllingFaction(), ModFactions.VAMPIRE)).orElse(false);
         }
         return !insideVampireVillage && super.canUse();
     }

@@ -1,0 +1,11 @@
+apply from: rootProject.file('gradle/repositories.gradle')
+
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    implementation(accessTransformers(interfaceInjectionData("de.teamlapen.faction:FactionApi:${factionapi_version}")))
+    implementation(accessTransformers(interfaceInjectionData("de.teamlapen.vampirism:Vampirism:${vampirism_version}")))
+}

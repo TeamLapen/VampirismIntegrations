@@ -1,145 +1,170 @@
 plugins {
-    id 'java-library'
-    id 'eclipse'
-    id 'idea'
-    id 'maven-publish'
-    id 'net.neoforged.gradle.userdev' version '7.1.20'
-    id "me.modmuss50.mod-publish-plugin" version "2.0.0-beta.1"
+    id 'net.neoforged.moddev' version '2.0.141'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+group = project.integrations_group_id
+version = project.integrations_mod_version
 
-configurations {
-    optionalRuntime
-    runtime.extendsFrom optionalRuntime // optionalRuntime dependencies are downloaded but not exported to POM
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.ALL
 }
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(project.java_version)
+    }
+    withSourcesJar()
+}
+
+apply from: file('gradle/integrations.gradle')
 
 sourceSets {
     main {
-        java {
-            for(String s : getDisabledFolder(project)) {
-                exclude ('**/' + s + '/*')
+        resources.srcDirs += file('src/generated/resources')
+    }
+}
+
+for (var integration : integrations) {
+    if (integration.included) {
+        sourceSets.create(integration.name) {
+            java.srcDir "src/integrations/${integration.name}/java"
+
+            compileClasspath += sourceSets.main.output + configurations.compileClasspath
+            runtimeClasspath += output + compileClasspath + sourceSets.main.output
+        }
+    }
+}
+
+integrations.each {
+    if (it.included) {
+        sourceSets.main.runtimeClasspath += sourceSets[it.name].output
+    }
+}
+
+apply from: file('gradle/dependencies.gradle')
+
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        configureEach {
+            logLevel = org.slf4j.event.Level.WARN //ERROR,WARN,INFO,DEBUG,TRACE
+
+            jvmArgument '-XX:+AllowEnhancedClassRedefinition'
+            jvmArgument '-XX:+IgnoreUnrecognizedVMOptions'
+
+            systemProperty 'mixin.debug.export', 'true'
+        }
+
+        client {
+            client()
+
+            systemProperty 'forge.enabledGameTestNamespaces', project.integrations_mod_id
+        }
+        clientAlternative {
+            client()
+
+            programArgument '--username=Dev2'
+
+            systemProperty 'forge.enabledGameTestNamespaces', project.integrations_mod_id
+        }
+        clientAuth {
+            client()
+
+            devLogin = true
+
+            systemProperty 'forge.enabledGameTestNamespaces', project.integrations_mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+
+            systemProperty 'forge.enabledGameTestNamespaces', project.integrations_mod_id
+        }
+
+        data {
+            clientData()
+
+            programArguments.addAll '--mod', project.integrations_mod_id, '--all', '--output', project.file('src/generated/resources/').getAbsolutePath(), '--existing', project.file('src/main/resources/').getAbsolutePath()
+        }
+    }
+
+    mods {
+        "${vampirism_mod_id}" {
+            sourceSet(sourceSets.main)
+            integrations.each {
+                if (it.included) {
+                    sourceSet(sourceSets[it.name])
+                }
             }
         }
     }
 }
 
-idea {
-    module {
-        for (String excludeDirName in ["run", "out", "logs"]) {
-            File excludeDir = new File(projectDir, excludeDirName)
-            excludeDirs.add(excludeDir)
+// Mod metadata generation (templates located in root/src/main/templates)
+def generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    def replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neoforge_version,
+            mod_id                 : integrations_mod_id,
+            mod_name               : integrations_mod_name,
+            mod_license            : integrations_mod_license,
+            mod_version            : integrations_mod_version,
+            mod_authors            : integrations_authors,
+            mod_description        : integrations_description,
+            mod_issue_tracker      : integrations_issue_tracker,
+            mod_url                : integrations_url,
+            mod_update_url         : integrations_update_url,
+            jei_version            : jei_version,
+            guideapi_version       : guideapi_version,
+            terrablender_version   : terrablender_version,
+            factionapi_version     : factionapi_version,
+            factionapi_mod_id      : factionapi_modid,
+            vampirism_version      : vampirism_version,
+            vampirism_mod_id       : vampirism_modid,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from file("src/main/templates")
+    into layout.buildDirectory.dir("generated/sources/modMetadata")
+}
+
+// Add generated metadata dir as resource root
+sourceSets.main.resources.srcDir generateModMetadata
+
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    javaToolchains {
+        compilerFor{
+            languageVersion = JavaLanguageVersion.of(project.java_version)
         }
     }
 }
 
-def getDisabledFolder(project) {
-    Set<String> set = new HashSet<>();
+tasks.jar {
+    from (sourceSets.main.output)
 
-    if (!include_biomes_o_plenty.toBoolean()) {
-        set += 'bop'
-    }
-    if (!include_waila.toBoolean()) {
-        set += 'waila'
-    }
-    if (!include_immersive_engineering.toBoolean()) {
-        set += 'immersive_engineering'
-    }
-    if (!include_evilcraft.toBoolean()) {
-        set += 'evilcraft'
-    }
-    if (!include_tough_as_nails.toBoolean()) {
-        set += 'tan'
-    }
-    if (!include_nyctophobia.toBoolean()) {
-        set += 'graveyard'
-    }
-    if (!include_survive.toBoolean()) {
-        set += 'survive'
-    }
-    if (!include_diet.toBoolean()) {
-        set += 'diet'
-    }
-    if (!include_tinkers_construction.toBoolean()) {
-        set += 'tconstruct'
-    }
-    if (!include_crafttweaker.toBoolean()) {
-        set += 'crafttweaker'
-    }
-    if (!include_betteranimalsplus.toBoolean()) {
-        set += 'betteranimalsplus'
-    }
-    if (!include_consecration.toBoolean()) {
-        set += 'consecration'
-    }
-    if (!include_minecraft_comes_alive.toBoolean()) {
-        set += 'mca'
-    }
-    if (!include_minecolonies.toBoolean()) {
-        set += 'minecolonies'
-    }
-    if (!include_player_companion.toBoolean()) {
-        set += 'player_companion'
-    }
-    if (!include_betteranimals.toBoolean()) {
-        set += 'betteranimals'
-    }
-    if (!include_bloodmagic.toBoolean()) {
-        set += 'bloodmagic'
-    }
-    if (!include_mekanism.toBoolean()) {
-        set += 'mekanism'
-    }
-    if (!include_jade.toBoolean()) {
-        set += 'jade'
-    }
-    if (!include_cold_sweat.toBoolean()) {
-        set += 'coldsweat'
-    }
-    if (!include_guard_villagers.toBoolean()) {
-        set += 'guardvillagers'
+    integrations.each {
+        if (it.included) {
+            from(sourceSets[it.name].output)
+        }
     }
 
-    return set;
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
+tasks.named("sourcesJar", Jar) {
+    from(sourceSets.main.allJava)
 
-group = mod_group_id
-base {
-    archivesName = mod_id
-    mod_version = "1.0.0"
-}
-
-apply from: 'gradle/artifacts.gradle'
-apply from: 'gradle/versioning.gradle'
-apply from: 'gradle/forge.gradle'
-apply from: 'gradle/deploy.gradle'
-
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [
-            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-            forge_version: forge_version, forge_version_range: forge_version_range,
-            loader_version_range: loader_version_range,
-            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-            mod_authors: mod_authors, mod_description: mod_description,
-            jei_version: jei_version,
-            guideapi_version: guideapi_version,
-            mod_url: mod_url,
-            mod_issue_tracker: mod_issue_tracker,
-            pack_format_number: pack_format_number,
-            vampirism_version: vampirism_version
-    ]
-    inputs.properties replaceProperties
-
-    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
+    integrations.each {
+        if (it.included) {
+            from(sourceSets[it.name].allJava)
+        }
     }
-}
 
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-}
-
-configurations.configureEach {
-    print(it.name + "\n")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveClassifier.set("sources")
 }

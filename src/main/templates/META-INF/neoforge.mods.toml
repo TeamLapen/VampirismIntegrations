@@ -1,0 +1,44 @@
+license = "${mod_license}"
+issueTrackerURL = "${mod_issue_tracker}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+updateJSONURL = "${mod_update_url}"
+displayURL = "${mod_url}"
+logoFile = "logo.png"
+
+authors = "${mod_authors}"
+description = '''${mod_description}'''
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
+[[dependencies.${ mod_id }]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${ mod_id }]]
+modId="${factionapi_mod_id}"
+type = "required"
+versionRange = "[${factionapi_version},)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${ mod_id }]]
+modId="${vampirism_mod_id}"
+type = "required"
+versionRange = "[${vampirism_version},)"
+ordering="AFTER"
+side="BOTH"

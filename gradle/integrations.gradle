@@ -1,0 +1,4 @@
+record Integration(String name, boolean included) {}
+
+ext.integrations = [
+]
