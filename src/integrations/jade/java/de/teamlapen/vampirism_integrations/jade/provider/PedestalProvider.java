@@ -1,7 +1,6 @@
 package de.teamlapen.vampirism_integrations.jade.provider;
 
 import de.teamlapen.vampirism.api.world.items.IBloodChargeable;
-import de.teamlapen.vampirism.common.core.ModDataComponents;
 import de.teamlapen.vampirism.common.world.blockentity.PedestalBlockEntity;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
 import net.minecraft.nbt.CompoundTag;
@@ -13,31 +12,18 @@ import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.BoxStyle;
-import snownee.jade.api.ui.MessageType;
-import snownee.jade.api.ui.ProgressStyle;
-import snownee.jade.api.ui.ScreenDirection;
+import snownee.jade.api.ui.JadeUI;
 import snownee.jade.api.view.ProgressView;
-import snownee.jade.impl.ui.ProgressElement;
-import snownee.jade.impl.ui.SimpleProgressStyle;
 
-public enum PedestalProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+public enum PedestalProvider implements IServerDataProvider<BlockAccessor> {
     INSTANCE;
-
-    @Override
-    public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
-        float charge = blockAccessor.getServerData().getFloatOr("charge", 0);
-        if (charge > 0) {
-            iTooltip.add(new ProgressElement(new ProgressView(ProgressView.Part.of(charge, 0x650618), null, new SimpleProgressStyle(), BoxStyle.nestedBox())));
-        }
-    }
 
     @Override
     public void appendServerData(CompoundTag compoundTag, BlockAccessor blockAccessor) {
         if (blockAccessor.getBlockEntity() instanceof PedestalBlockEntity pedestal) {
             ItemStack stackForRender = pedestal.getStackForRender();
             if (stackForRender.getItem() instanceof IBloodChargeable chargeable) {
-                var changed = stackForRender.get(ModDataComponents.BLOOD_CHARGED);
-                compoundTag.putFloat("charge", changed != null ? changed.charged() : 0);
+                compoundTag.putFloat("charge", chargeable.getChargePercentage(stackForRender));
             }
         }
     }
@@ -45,5 +31,22 @@ public enum PedestalProvider implements IBlockComponentProvider, IServerDataProv
     @Override
     public Identifier getUid() {
         return JadePlugin.PEDESTAL_CHARGING;
+    }
+
+    public enum Client implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
+            float charge = blockAccessor.getServerData().getFloatOr("charge", 0);
+            if (charge > 0) {
+                iTooltip.add(JadeUI.progress(new ProgressView(ProgressView.Part.of(Math.clamp(charge, 0f, 1f), 0xFF650618), null, JadeUI.progressStyle(), BoxStyle.nestedBox())));
+            }
+        }
+
+        @Override
+        public Identifier getUid() {
+            return JadePlugin.PEDESTAL_CHARGING;
+        }
     }
 }

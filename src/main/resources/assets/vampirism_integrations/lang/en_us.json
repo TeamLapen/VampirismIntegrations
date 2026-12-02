@@ -1,5 +1,6 @@
 {
-  "config.jade.plugin_vampirism.garlic_beacon": "Garlic Beacon",
+  "config.jade.plugin_vampirism.garlic_beacon": "Garlic Diffuser",
+  "config.jade.plugin_vampirism.fog_diffuser": "Fog Diffuser",
   "config.jade.plugin_vampirism.player_faction": "Player Faction",
   "config.jade.plugin_vampirism.entity_blood": "Entity Blood",
   "config.jade.plugin_vampirism.entity_blood.show_fraction": "Show Fractions",
@@ -16,10 +17,24 @@
   "config.jade.plugin_vampirism.alchemy_table": "Alchemy Table",
   "config.jade.plugin_vampirism.research_table": "Research Table",
   "config.jade.plugin_vampirism.altar_pillar": "Altar Pillar",
+  "config.jade.plugin_vampirism.blood_grinder": "Blood Grinder",
+  "config.jade.plugin_vampirism.blood_sieve": "Blood Sieve",
   "narration.vampirism.health": "Blood: %s",
   "text.vampirism_integrations.defending": "Defending",
   "text.vampirism_integrations.attacking": "Attacking",
   "text.vampirism_integrations.controlling": "Controlling",
   "text.vampirism_integrations.value": "Value: %s",
-  "pack.vampirism_integrations.bop": "Vampirism Integrations: Biomes O' Plenty"
+  "pack.vampirism_integrations.bop": "Vampirism Integrations: Biomes O' Plenty",
+  "text.vampirism_integrations.blood.poisonous": "Poisonous Blood",
+  "text.vampirism_integrations.diffuser.startup": "Starting up",
+  "narration.vampirism_integrations.blood": "Blood: %s",
+  "text.vampirism_integrations.faction": "Faction: %s",
+  "text.vampirism_integrations.no_filter": "No filter",
+  "text.vampirism_integrations.disabled_by_redstone": "Disabled by redstone",
+  "text.vampirism_integrations.no_fuel": "No fuel",
+  "text.vampirism_integrations.garlic_strength": "Strength: %s",
+  "text.vampirism_integrations.garlic_radius": "Radius: %s chunks",
+  "text.vampirism_integrations.strength.weak": "Weak",
+  "text.vampirism_integrations.strength.medium": "Medium",
+  "text.vampirism_integrations.strength.strong": "Strong"
 }

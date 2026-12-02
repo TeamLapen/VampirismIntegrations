@@ -2,6 +2,7 @@ package de.teamlapen.vampirism_integrations.jade.provider;
 
 import de.teamlapen.faction.api.world.entities.IFactionMob;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IEntityComponentProvider;
@@ -14,7 +15,8 @@ public enum EntityFactionProvider implements IEntityComponentProvider {
     @Override
     public void appendTooltip(ITooltip iTooltip, EntityAccessor entityAccessor, IPluginConfig iPluginConfig) {
         if(entityAccessor.getEntity() instanceof IFactionMob factionMob){
-            iTooltip.add(factionMob.getFaction().value().getName().copy().withStyle(style->style.withColor(factionMob.getFaction().value().getChatColor())));
+            var faction = factionMob.getFaction().value();
+            iTooltip.add(Component.translatable("text.vampirism_integrations.faction", faction.getName().withStyle(style -> style.withColor(faction.getChatColor()))));
         }
     }
 

@@ -21,7 +21,7 @@ public enum EntityBloodProvider implements IEntityComponentProvider {
         if(entityAccessor.getEntity() instanceof PathfinderMob e && Helper.isVampire(entityAccessor.getPlayer())){
             var x = VampirismApi.extendedCreatureVampirism(e);
             if (x.hasPoisonousBlood()) {
-                iTooltip.add(Component.translatable("text.vampirism.blood.poisonous").withStyle(ChatFormatting.DARK_GREEN));
+                iTooltip.add(Component.translatable("text.vampirism_integrations.blood.poisonous").withStyle(ChatFormatting.DARK_GREEN));
             } else {
                 iTooltip.add(new BloodElement(x.getMaxBlood(), x.getBlood()));
             }

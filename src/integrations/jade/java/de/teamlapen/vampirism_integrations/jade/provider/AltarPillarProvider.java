@@ -9,8 +9,7 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.impl.ui.ItemStackElement;
-import snownee.jade.impl.ui.SpacerElement;
+import snownee.jade.api.ui.JadeUI;
 
 public enum AltarPillarProvider implements IBlockComponentProvider {
     INSTANCE;
@@ -21,9 +20,9 @@ public enum AltarPillarProvider implements IBlockComponentProvider {
         AltarPillarBlock.FillType value = blockState.getValue(AltarPillarBlock.PILLAR_TYPE);
         float meta = value.getValue();
         if (meta > 0) {
-            iTooltip.add(ItemStackElement.of(value.fillerBlock.asItem().getDefaultInstance()));
-            iTooltip.add(new SpacerElement(5,0));
-            iTooltip.add(Component.translatable("text.vampirism_integrations.value", meta));
+            iTooltip.add(JadeUI.smallItem(value.fillerBlock.asItem().getDefaultInstance()));
+            iTooltip.append(JadeUI.spacer(5,0));
+            iTooltip.append(Component.translatable("text.vampirism_integrations.value", meta));
         }
     }
 

@@ -15,7 +15,7 @@ public enum AltarOfInfusionProvider implements IBlockComponentProvider {
     @Override
     public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
         if(Helper.isVampire(blockAccessor.getPlayer())) {
-            iTooltip.add(Component.translatable("text.vampirism.for_to_levels", 5, 14));
+            iTooltip.add(Component.translatable("tooltip.factionapi.for_to_levels", 5, 14));
         }
     }
 

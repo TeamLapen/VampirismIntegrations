@@ -1,51 +1,57 @@
 package de.teamlapen.vampirism_integrations.jade.provider;
 
+import de.teamlapen.library.api.world.EnumStrength;
+import de.teamlapen.vampirism.common.core.ModDataMaps;
 import de.teamlapen.vampirism.common.world.blockentity.diffuser.GarlicDiffuserBlockEntity;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.Identifier;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.theme.IThemeHelper;
-import snownee.jade.api.ui.BoxStyle;
 
-public enum GarlicDiffuserProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+public enum GarlicDiffuserProvider implements IServerDataProvider<BlockAccessor> {
     INSTANCE;
-
-    @Override
-    public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
-        blockAccessor.getServerData().get
-        if (blockAccessor.getServerData().contains("garlicDiffuser", CompoundTag.TAG_COMPOUND)) {
-            CompoundTag tag = blockAccessor.getServerData().getCompound("garlicDiffuser");
-            int fuelTime = tag.getInt("fuelTime");
-            float bootProgress = tag.getFloat("bootProgress");
-            IElementHelper helper = IElementHelper.get();
-            if (bootProgress == 1f) {
-                iTooltip.add(helper.smallItem(new ItemStack(ModItems.PURIFIED_GARLIC.get())));
-                iTooltip.append(IThemeHelper.get().seconds(fuelTime, 20));
-            } else {
-                iTooltip.add(helper.progress(bootProgress, Component.translatable("gui.vampirism.garlic_diffuser.startup"), helper.progressStyle().color(0xD0D0FF).textColor(0xFFFFFF), BoxStyle.GradientBorder.DEFAULT_NESTED_BOX, false));
-            }
-        }
-    }
 
     @Override
     public void appendServerData(CompoundTag tag, BlockAccessor blockAccessor) {
         if (blockAccessor.getBlockEntity() instanceof GarlicDiffuserBlockEntity diffuser) {
-
             CompoundTag compoundTag = new CompoundTag();
-            compoundTag.putInt("fuelTime", diffuser.getFuelTime());
-            compoundTag.putFloat("bootProgress", diffuser.getBootProgress());
+            CompoundTag saved = DiffuserTooltip.write(compoundTag, diffuser, blockAccessor.getLevel().registryAccess(), ModDataMaps.GARLIC_DIFFUSER_FUEL_MAP);
+            saved.getString("garlicStrength").ifPresent(strength -> compoundTag.putString("strength", strength));
+            compoundTag.putInt("radius", saved.getIntOr("garlicRadius", 0));
             tag.put("garlicDiffuser", compoundTag);
         }
     }
 
     @Override
-    public ResourceLocation getUid() {
+    public Identifier getUid() {
         return JadePlugin.GARLIC_BEACON;
+    }
+
+    public enum Client implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
+            blockAccessor.getServerData().getCompound("garlicDiffuser").ifPresent(tag -> {
+                tag.getString("strength").filter(s -> !EnumStrength.NONE.getSerializedName().equals(s)).ifPresent(strength ->
+                        iTooltip.add(Component.translatable("text.vampirism_integrations.garlic_strength", IThemeHelper.get().info(Component.translatable("text.vampirism_integrations.strength." + strength)))));
+                int radius = tag.getIntOr("radius", 0);
+                if (radius > 0) {
+                    iTooltip.add(Component.translatable("text.vampirism_integrations.garlic_radius", IThemeHelper.get().info(radius)));
+                }
+                DiffuserTooltip.append(iTooltip, tag, 0xFFD0D0FF);
+            });
+        }
+
+        @Override
+        public Identifier getUid() {
+            return JadePlugin.GARLIC_BEACON;
+        }
     }
 }

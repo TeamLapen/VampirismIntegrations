@@ -10,8 +10,7 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.impl.ui.ItemStackElement;
-import snownee.jade.impl.ui.SpacerElement;
+import snownee.jade.api.ui.JadeUI;
 
 public enum WeaponTableProvider implements IBlockComponentProvider {
     INSTANCE;
@@ -21,11 +20,11 @@ public enum WeaponTableProvider implements IBlockComponentProvider {
         BlockState blockState = blockAccessor.getBlockState();
         int value = blockState.getValue(WeaponTableBlock.LAVA);
         if (value > 0) {
-            iTooltip.add(ItemStackElement.of(Items.LAVA_BUCKET.getDefaultInstance(), 0.5f));
+            iTooltip.add(JadeUI.item(Items.LAVA_BUCKET.getDefaultInstance(), 0.5f));
         } else {
-            iTooltip.add(ItemStackElement.of(Items.BUCKET.getDefaultInstance(), 0.5f));
+            iTooltip.add(JadeUI.item(Items.BUCKET.getDefaultInstance(), 0.5f));
         }
-        iTooltip.append(new SpacerElement(5, 0));
+        iTooltip.append(JadeUI.spacer(5, 0));
         iTooltip.append(Component.literal("%s/%s".formatted(value, WeaponTableBlock.MAX_LAVA)));
     }
 

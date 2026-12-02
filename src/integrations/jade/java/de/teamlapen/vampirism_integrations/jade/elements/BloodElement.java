@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec2;
 import org.jspecify.annotations.NonNull;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.config.IWailaConfig;
@@ -39,45 +38,50 @@ public class BloodElement extends Element {
         this.maxBlood = maxBlood;
         this.blood = blood;
         this.text = String.format("  %s/%s", DF_FORMATTER.format((double)blood), DF_FORMATTER.format((double)maxBlood));
+        computeSize();
     }
 
-    public Vec2 getSize() {
+    private void computeSize() {
         if (this.maxBlood > this.config.getInt(JadePlugin.ENTITY_BLOOD_MAX_FOR_RENDER)) {
             Font font = Minecraft.getInstance().font;
-            return new Vec2((float)(8 + font.width(this.text)), 10.0F);
+            this.width = 8 + font.width(this.text);
+            this.height = 10;
         } else {
             int maxDrops = this.config.getInt(JadePlugin.ENTITY_BLOOD_ICONS_PER_LINE);
-            int maxBlood = (int) (this.maxBlood * 0.5F);
-            int heartsPerLine = Math.min(maxDrops, maxBlood);
-            int lineCount = (int)Math.ceil((double) maxBlood / maxDrops);
-            return new Vec2((float)(8 * heartsPerLine), (float)(10 * lineCount));
+            int drops = Mth.ceil(this.maxBlood * 0.5F);
+            int dropsPerLine = Math.max(1, Math.min(maxDrops, drops));
+            int lineCount = Math.max(1, Mth.ceil((float) drops / dropsPerLine));
+            this.width = 8 * dropsPerLine + 1;
+            this.height = 10 * lineCount;
         }
     }
 
     @Override
     public @org.jspecify.annotations.Nullable Component getNarration() {
-        return Component.translatable("narration.vampirism.health", DF_FORMATTER.format((double)this.blood));
+        return Component.translatable("narration.vampirism_integrations.blood", DF_FORMATTER.format((double)this.blood));
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int x, int y, float partial) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
+        int x = this.getX();
+        int y = this.getY();
         int maxDrops = this.config.getInt(JadePlugin.ENTITY_BLOOD_ICONS_PER_LINE);
         int maxDropsForRender = this.config.getInt(JadePlugin.ENTITY_BLOOD_MAX_FOR_RENDER);
         boolean showNumbers = this.maxBlood > maxDropsForRender;
         int dropCount = showNumbers ? 1 : Mth.ceil(this.maxBlood * 0.5F);
         float blood = showNumbers ? 1.0F : this.blood * 0.5F;
-        int dropsPerLine = (int)Math.min((double)maxDrops, Math.ceil((double)this.maxBlood));
+        int dropsPerLine = Math.max(1, Math.min(maxDrops, dropCount));
         int xOffset = 0;
 
         for(int i = 1; i <= dropCount; ++i) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, (int)x + xOffset, (int)y, 9, 9);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, x + xOffset, y, 9, 9);
             if (i <= Mth.floor(blood)) {
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, HALF, (int)x + xOffset, (int)y, 9, 9);
+                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, HALF, x + xOffset, y, 9, 9);
                 xOffset += 8;
             }
 
             if ((float)i > blood && (float)i < blood + 1.0F) {
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, QUARTER, (int)x + xOffset, (int)y, 9, 9);
+                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, QUARTER, x + xOffset, y, 9, 9);
                 xOffset += 8;
             }
 
@@ -86,13 +90,13 @@ public class BloodElement extends Element {
             }
 
             if (!showNumbers && i % dropsPerLine == 0) {
-                y += 10.0F;
+                y += 10;
                 xOffset = 0;
             }
         }
 
         if (showNumbers) {
-            IDisplayHelper.get().drawText(guiGraphics, this.text, x + 8.0F, y, IThemeHelper.get().getNormalColor());
+            IDisplayHelper.get().drawText(guiGraphics, this.text, x + 8, y, IThemeHelper.get().getNormalColor());
         }
 
     }
