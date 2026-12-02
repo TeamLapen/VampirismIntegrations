@@ -5,25 +5,24 @@ import de.teamlapen.vampirism_integrations.Helper;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.state.BlockState;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.IElementHelper;
 
-public enum AltarOfInspirationProvider implements IBlockComponentProvider {
+public enum ResearchTableProvider implements IBlockComponentProvider {
     INSTANCE;
 
     @Override
     public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
-        if(Helper.isVampire(blockAccessor.getPlayer())) {
-            iTooltip.add(IElementHelper.get().text(Component.translatable("text.vampirism.for_to_levels", 2, 4)));
+        if(Helper.isHunter(blockAccessor.getPlayer())) {
+            iTooltip.add(IElementHelper.get().text(Component.translatable("text.vampirism.for_to_levels",5, 14)));
         }
     }
 
     @Override
     public ResourceLocation getUid() {
-        return JadePlugin.ALTAR_OF_INSPIRATION;
+        return JadePlugin.RESEARCH_TABLE;
     }
 }

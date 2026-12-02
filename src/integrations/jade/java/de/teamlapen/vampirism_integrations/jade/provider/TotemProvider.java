@@ -1,12 +1,11 @@
 package de.teamlapen.vampirism_integrations.jade.provider;
 
-import de.teamlapen.vampirism.api.VampirismAPI;
-import de.teamlapen.vampirism.api.entity.factions.IFaction;
-import de.teamlapen.vampirism.blockentity.TotemBlockEntity;
+import de.teamlapen.faction.common.world.blockentity.TotemBlockEntity;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -41,14 +40,14 @@ public enum TotemProvider implements IBlockComponentProvider, IServerDataProvide
     public void appendServerData(CompoundTag tag, BlockAccessor blockAccessor) {
         if (blockAccessor.getBlockEntity() instanceof TotemBlockEntity totem) {
             CompoundTag compoundTag = new CompoundTag();
-            Optional.ofNullable(totem.getControllingFaction()).map(IFaction::getID).ifPresent(id -> compoundTag.putString("controllingFaction", id.toString()));
-            Optional.ofNullable(totem.getCapturingFaction()).map(IFaction::getID).ifPresent(id -> compoundTag.putString("capturingFaction", id.toString()));
+            compoundTag.putString("controlling", totem.getControllingFaction().unwrapKey().orElseThrow().identifier().toString());
+            Optional.ofNullable(totem.getCapturingFaction()).ifPresent(x -> compoundTag.putString("capturing", totem.getControllingFaction().unwrapKey().orElseThrow().identifier().toString()));
             tag.put("totem", compoundTag);
         }
     }
 
     @Override
-    public ResourceLocation getUid() {
+    public Identifier getUid() {
         return JadePlugin.TOTEM;
     }
 }

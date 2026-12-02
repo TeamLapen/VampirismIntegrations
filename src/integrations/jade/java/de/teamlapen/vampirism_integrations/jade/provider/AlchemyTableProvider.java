@@ -1,12 +1,13 @@
 package de.teamlapen.vampirism_integrations.jade.provider;
 
-import de.teamlapen.vampirism.blockentity.PotionTableBlockEntity;
+import de.teamlapen.vampirism.blockentity.AlchemyTableBlockEntity;
+import de.teamlapen.vampirism.common.world.blockentity.VaporStillBlockEntity;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.IServerDataProvider;
@@ -15,13 +16,13 @@ import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.theme.IThemeHelper;
 import snownee.jade.api.ui.IElementHelper;
 
-public enum PotionTableProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+public enum AlchemyTableProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
     INSTANCE;
 
     @Override
     public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
-        if (blockAccessor.getServerData().contains("potionTable", 10)) {
-            CompoundTag tag = blockAccessor.getServerData().getCompound("potionTable");
+        if (blockAccessor.getServerData().contains("alchemyTable", 10)) {
+            CompoundTag tag = blockAccessor.getServerData().getCompound("alchemyTable");
             int fuel = tag.getInt("fuel");
             int time = tag.getInt("time");
             IElementHelper helper = IElementHelper.get();
@@ -38,17 +39,17 @@ public enum PotionTableProvider implements IBlockComponentProvider, IServerDataP
 
     @Override
     public void appendServerData(CompoundTag compoundTag, BlockAccessor blockAccessor) {
-        if (blockAccessor.getBlockEntity() instanceof PotionTableBlockEntity potionTable && !potionTable.isEmpty()) {
-            CompoundTag compoundTag1 = potionTable.saveWithoutMetadata(blockAccessor.getLevel().registryAccess());
+        if (blockAccessor.getBlockEntity() instanceof VaporStillBlockEntity alchemyTable && !alchemyTable.isEmpty()) {
+            CompoundTag compoundTag1 = alchemyTable.saveWithoutMetadata(blockAccessor.getLevel().registryAccess());
             CompoundTag compound = new CompoundTag();
             compound.putInt("time", compoundTag1.getInt("BrewTime"));
             compound.putInt("fuel", compoundTag1.getInt("Fuel"));
-            compoundTag.put("potionTable", compound);
+            compoundTag.put("alchemyTable", compound);
         }
     }
 
     @Override
-    public ResourceLocation getUid() {
-        return JadePlugin.POTION_TABLE;
+    public Identifier getUid() {
+        return JadePlugin.ALCHEMY_TABLE;
     }
 }

@@ -1,11 +1,16 @@
 package de.teamlapen.vampirism_integrations.jade;
 
-import de.teamlapen.vampirism.api.util.VResourceLocation;
-import de.teamlapen.vampirism.blockentity.*;
-import de.teamlapen.vampirism.blocks.*;
+import de.teamlapen.faction.common.world.blockentity.TotemBlockEntity;
+import de.teamlapen.faction.common.world.blocks.TotemTopBlock;
+import de.teamlapen.vampirism.api.util.VIdentifier;
+import de.teamlapen.vampirism.common.world.blockentity.AlchemyTableBlockEntity;
+import de.teamlapen.vampirism.common.world.blockentity.PedestalBlockEntity;
+import de.teamlapen.vampirism.common.world.blockentity.VaporStillBlockEntity;
+import de.teamlapen.vampirism.common.world.blockentity.diffuser.GarlicDiffuserBlockEntity;
+import de.teamlapen.vampirism.common.world.blocks.*;
+import de.teamlapen.vampirism.common.world.blocks.diffuser.GarlicDiffuserBlock;
 import de.teamlapen.vampirism_integrations.jade.provider.*;
-import de.teamlapen.vampirism_integrations.util.REFERENCE;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import snownee.jade.api.IWailaClientRegistration;
@@ -16,25 +21,25 @@ import snownee.jade.api.WailaPlugin;
 @WailaPlugin
 public class JadePlugin implements IWailaPlugin {
 
-    public static final ResourceLocation ENTITY_BLOOD = VResourceLocation.mod("entity_blood");
-    public static final ResourceLocation GARLIC_BEACON = VResourceLocation.mod( "garlic_beacon");
-    public static final ResourceLocation PLAYER_FACTION = VResourceLocation.mod( "player_faction");
-    public static final ResourceLocation TOTEM = VResourceLocation.mod( "totem");
-    public static final ResourceLocation PEDESTAL_CHARGING = VResourceLocation.mod( "pedestal_charging");
-    public static final ResourceLocation POTION_TABLE = VResourceLocation.mod( "potion_table");
-    public static final ResourceLocation ALCHEMY_TABLE = VResourceLocation.mod( "alchemy_table");
-    public static final ResourceLocation WEAPON_TABLE = VResourceLocation.mod( "weapon_table");
-    public static final ResourceLocation RESEARCH_TABLE = VResourceLocation.mod( "research_table");
-    public static final ResourceLocation ALTAR_OF_INSPIRATION = VResourceLocation.mod( "altar_of_inspiration");
-    public static final ResourceLocation ALTAR_OF_INFUSION = VResourceLocation.mod( "altar_of_infusion");
-    public static final ResourceLocation ALTAR_PILLAR = VResourceLocation.mod( "altar_pillar");
-    public static final ResourceLocation ENTITY_FACTION = VResourceLocation.mod("entity_faction");
+    public static final Identifier ENTITY_BLOOD = VIdentifier.mod("entity_blood");
+    public static final Identifier GARLIC_BEACON = VIdentifier.mod( "garlic_beacon");
+    public static final Identifier PLAYER_FACTION = VIdentifier.mod( "player_faction");
+    public static final Identifier TOTEM = VIdentifier.mod( "totem");
+    public static final Identifier PEDESTAL_CHARGING = VIdentifier.mod( "pedestal_charging");
+    public static final Identifier POTION_TABLE = VIdentifier.mod( "potion_table");
+    public static final Identifier ALCHEMY_TABLE = VIdentifier.mod( "alchemy_table");
+    public static final Identifier WEAPON_TABLE = VIdentifier.mod( "weapon_table");
+    public static final Identifier RESEARCH_TABLE = VIdentifier.mod( "research_table");
+    public static final Identifier ALTAR_OF_INSPIRATION = VIdentifier.mod( "altar_of_inspiration");
+    public static final Identifier ALTAR_OF_INFUSION = VIdentifier.mod( "altar_of_infusion");
+    public static final Identifier ALTAR_PILLAR = VIdentifier.mod( "altar_pillar");
+    public static final Identifier ENTITY_FACTION = VIdentifier.mod("entity_faction");
 
 
-    public static final ResourceLocation ENTITY_BLOOD_MAX_FOR_RENDER = VResourceLocation.mod( "entity_blood.max_for_render");
-    public static final ResourceLocation ENTITY_BLOOD_ICONS_PER_LINE = VResourceLocation.mod( "entity_blood.icon_per_line");
-    public static final ResourceLocation ENTITY_BLOOD_SHOW_FRACTION = VResourceLocation.mod( "entity_blood.show_fraction");
-    public static final ResourceLocation PLAYER_FACTION_LORD_LEVEL_NUMBER = VResourceLocation.mod( "player_faction.lord_level_number");
+    public static final Identifier ENTITY_BLOOD_MAX_FOR_RENDER = VIdentifier.mod( "entity_blood.max_for_render");
+    public static final Identifier ENTITY_BLOOD_ICONS_PER_LINE = VIdentifier.mod( "entity_blood.icon_per_line");
+    public static final Identifier ENTITY_BLOOD_SHOW_FRACTION = VIdentifier.mod( "entity_blood.show_fraction");
+    public static final Identifier PLAYER_FACTION_LORD_LEVEL_NUMBER = VIdentifier.mod( "player_faction.lord_level_number");
 
     @Override
     public void register(IWailaCommonRegistration registration) {
@@ -42,7 +47,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(TotemProvider.INSTANCE, TotemBlockEntity.class);
         registration.registerBlockDataProvider(PedestalProvider.INSTANCE, PedestalBlockEntity.class);
         registration.registerBlockDataProvider(AlchemyTableProvider.INSTANCE, AlchemyTableBlockEntity.class);
-        registration.registerBlockDataProvider(PotionTableProvider.INSTANCE, PotionTableBlockEntity.class);
+        registration.registerBlockDataProvider(PotionTableProvider.INSTANCE, VaporStillBlockEntity.class);
         registration.registerEntityDataProvider(PlayerFactionProvider.INSTANCE, Player.class);
     }
 
@@ -59,7 +64,7 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(TotemProvider.INSTANCE, TotemTopBlock.class);
         registration.registerBlockComponent(PedestalProvider.INSTANCE, PedestalBlock.class);
         registration.registerBlockComponent(AlchemyTableProvider.INSTANCE, AlchemyTableBlock.class);
-        registration.registerBlockComponent(PotionTableProvider.INSTANCE, PotionTableBlock.class);
+        registration.registerBlockComponent(PotionTableProvider.INSTANCE, VaporStillBlock.class);
         registration.registerBlockComponent(WeaponTableProvider.INSTANCE, WeaponTableBlock.class);
         registration.registerBlockComponent(AltarOfInspirationProvider.INSTANCE, AltarInspirationBlock.class);
         registration.registerBlockComponent(AltarOfInfusionProvider.INSTANCE, AltarInfusionBlock.class);

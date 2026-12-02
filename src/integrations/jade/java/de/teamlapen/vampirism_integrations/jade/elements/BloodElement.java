@@ -1,16 +1,16 @@
 package de.teamlapen.vampirism_integrations.jade.elements;
 
-import de.teamlapen.vampirism.api.util.VResourceLocation;
+import de.teamlapen.vampirism.api.util.VIdentifier;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
-import de.teamlapen.vampirism_integrations.util.REFERENCE;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.language.I18n;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.config.IWailaConfig;
 import snownee.jade.api.theme.IThemeHelper;
@@ -20,9 +20,9 @@ import snownee.jade.api.ui.IDisplayHelper;
 import java.text.DecimalFormat;
 
 public class BloodElement extends Element {
-    public static final ResourceLocation BACKGROUND = VResourceLocation.mod("blood_bar/background");
-    public static final ResourceLocation QUARTER = VResourceLocation.mod("blood_bar/quarter");
-    public static final ResourceLocation HALF = VResourceLocation.mod("blood_bar/half");
+    public static final Identifier BACKGROUND = VIdentifier.mod("blood_bar/background");
+    public static final Identifier QUARTER = VIdentifier.mod("blood_bar/quarter");
+    public static final Identifier HALF = VIdentifier.mod("blood_bar/half");
     public static final DecimalFormat DF_FORMATTER = new DecimalFormat("0.##");
 
     private final int maxBlood;
@@ -31,7 +31,7 @@ public class BloodElement extends Element {
     private final IPluginConfig config;
 
     public BloodElement(int maxBlood, int blood) {
-        this.config = IWailaConfig.get().getPlugin();
+        this.config = IWailaConfig.get().plugin();
         if (!this.config.get(JadePlugin.ENTITY_BLOOD_SHOW_FRACTION)) {
             maxBlood = Mth.ceil(maxBlood);
             blood = Mth.ceil(blood);
@@ -54,7 +54,13 @@ public class BloodElement extends Element {
         }
     }
 
-    public void render(GuiGraphics guiGraphics, float x, float y, float maxX, float maxY) {
+    @Override
+    public @org.jspecify.annotations.Nullable Component getNarration() {
+        return Component.translatable("narration.vampirism.health", DF_FORMATTER.format((double)this.blood));
+    }
+
+    @Override
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int x, int y, float partial) {
         int maxDrops = this.config.getInt(JadePlugin.ENTITY_BLOOD_ICONS_PER_LINE);
         int maxDropsForRender = this.config.getInt(JadePlugin.ENTITY_BLOOD_MAX_FOR_RENDER);
         boolean showNumbers = this.maxBlood > maxDropsForRender;
@@ -64,14 +70,14 @@ public class BloodElement extends Element {
         int xOffset = 0;
 
         for(int i = 1; i <= dropCount; ++i) {
-            guiGraphics.blitSprite(BACKGROUND, (int)x + xOffset, (int)y, 9, 9);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, (int)x + xOffset, (int)y, 9, 9);
             if (i <= Mth.floor(blood)) {
-                guiGraphics.blitSprite(HALF, (int)x + xOffset, (int)y, 9, 9);
+                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, HALF, (int)x + xOffset, (int)y, 9, 9);
                 xOffset += 8;
             }
 
             if ((float)i > blood && (float)i < blood + 1.0F) {
-                guiGraphics.blitSprite(QUARTER, (int)x + xOffset, (int)y, 9, 9);
+                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, QUARTER, (int)x + xOffset, (int)y, 9, 9);
                 xOffset += 8;
             }
 
@@ -89,9 +95,5 @@ public class BloodElement extends Element {
             IDisplayHelper.get().drawText(guiGraphics, this.text, x + 8.0F, y, IThemeHelper.get().getNormalColor());
         }
 
-    }
-
-    public @Nullable String getMessage() {
-        return I18n.get("narration.vampirism.health", DF_FORMATTER.format((double)this.blood));
     }
 }

@@ -1,16 +1,13 @@
 package de.teamlapen.vampirism_integrations.jade.provider;
 
-import de.teamlapen.vampirism.blocks.HunterTableBlock;
-import de.teamlapen.vampirism_integrations.Helper;
+import de.teamlapen.vampirism.common.util.Helper;
 import de.teamlapen.vampirism_integrations.jade.JadePlugin;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.resources.Identifier;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.api.ui.IElementHelper;
 
 public enum AltarOfInfusionProvider implements IBlockComponentProvider {
     INSTANCE;
@@ -18,12 +15,12 @@ public enum AltarOfInfusionProvider implements IBlockComponentProvider {
     @Override
     public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
         if(Helper.isVampire(blockAccessor.getPlayer())) {
-            iTooltip.add(IElementHelper.get().text(Component.translatable("text.vampirism.for_to_levels", 5, 14)));
+            iTooltip.add(Component.translatable("text.vampirism.for_to_levels", 5, 14));
         }
     }
 
     @Override
-    public ResourceLocation getUid() {
+    public Identifier getUid() {
         return JadePlugin.ALTAR_OF_INFUSION;
     }
 }
