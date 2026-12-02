@@ -1,8 +1,6 @@
-record Integration(String name, boolean included, String artifact) {}
+record Integration(String name, boolean included) {}
 
 ext.integrations = [
-        new Integration("bop", include_biomes_o_plenty.toBoolean(), "maven.modrinth:HXF82T3G:${bop_version}"),
-        new Integration("glitch", include_biomes_o_plenty.toBoolean(), "maven.modrinth:s3dmwKy5:${glitch_core_version}"),
-        new Integration("terrablender", include_biomes_o_plenty.toBoolean() || include_terrablender.toBoolean(), "maven.modrinth:kkmrDlKT:${terrablender_version}"),
-        new Integration("jade", include_jade.toBoolean(), "maven.modrinth:nvQzSEkH:${jade_version}"),
+        new Integration("bop", include_biomes_o_plenty.toBoolean()),
+        new Integration("jade", include_jade.toBoolean()),
 ]

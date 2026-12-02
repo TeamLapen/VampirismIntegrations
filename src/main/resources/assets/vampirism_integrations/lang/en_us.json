@@ -20,5 +20,6 @@
   "text.vampirism_integrations.defending": "Defending",
   "text.vampirism_integrations.attacking": "Attacking",
   "text.vampirism_integrations.controlling": "Controlling",
-  "text.vampirism_integrations.value": "Value: %s"
+  "text.vampirism_integrations.value": "Value: %s",
+  "pack.vampirism_integrations.bop": "Vampirism Integrations: Biomes O' Plenty"
 }

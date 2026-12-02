@@ -9,7 +9,18 @@ dependencies {
     implementation(accessTransformers(interfaceInjectionData("de.teamlapen.faction:FactionApi:${factionapi_version}")))
     implementation(accessTransformers(interfaceInjectionData("de.teamlapen.vampirism:Vampirism:${vampirism_version}")))
 
-    for (def integration in integrations) {
-        implementation(integration.artifact)
+    if (include_biomes_o_plenty.toBoolean()) {
+        bopCompileOnly "maven.modrinth:HXF82T3G:${bop_version}"
+        localRuntime "maven.modrinth:HXF82T3G:${bop_version}"
+        localRuntime "maven.modrinth:s3dmwKy5:${glitch_core_version}"
+    }
+
+    if (include_biomes_o_plenty.toBoolean() || include_terrablender.toBoolean()) {
+        localRuntime "maven.modrinth:kkmrDlKT:${terrablender_version}"
+    }
+
+    if (include_jade.toBoolean()) {
+        jadeCompileOnly "maven.modrinth:nvQzSEkH:${jade_version}"
+        localRuntime "maven.modrinth:nvQzSEkH:${jade_version}"
     }
 }
