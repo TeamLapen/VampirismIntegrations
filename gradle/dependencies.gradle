@@ -80,4 +80,12 @@ dependencies {
         }
     }
 
+    if (include_guard_villagers.toBoolean()) {
+        guardvillagersCompileOnly "maven.modrinth:H1sntfo8:${guard_villager_version}"
+
+        if (include_guard_villagers_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:H1sntfo8:${guard_villager_version}"
+        }
+    }
+
 }

@@ -8,4 +8,5 @@ ext.integrations = [
         new Integration("survive", include_survive.toBoolean()),
         new Integration("tan", include_tan.toBoolean()),
         new Integration("coldsweat", include_cold_sweat.toBoolean()),
+        new Integration("guardvillagers", include_guard_villagers.toBoolean()),
 ]
