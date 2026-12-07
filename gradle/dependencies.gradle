@@ -23,4 +23,12 @@ dependencies {
         jadeCompileOnly "maven.modrinth:nvQzSEkH:${jade_version}"
         localRuntime "maven.modrinth:nvQzSEkH:${jade_version}"
     }
+
+    if (include_evilcraft.toBoolean()) {
+        evilcraftCompileOnly "maven.modrinth:3ANq2btA:${evilcraft_version}"
+        evilcraftCompileOnly "maven.modrinth:Z9DM0LJ4:${cyclopscore_version}"
+        localRuntime "maven.modrinth:3ANq2btA:${evilcraft_version}"
+        localRuntime "maven.modrinth:Z9DM0LJ4:${cyclopscore_version}"
+    }
+
 }

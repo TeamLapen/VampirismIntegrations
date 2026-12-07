@@ -1,0 +1,10 @@
+{
+  "values": {
+    "evilcraft:blood_orb_filled": {
+      "blood": 800
+    },
+    "evilcraft:condensed_blood": {
+      "blood": 500
+    }
+  }
+}

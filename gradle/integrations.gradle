@@ -3,4 +3,5 @@ record Integration(String name, boolean included) {}
 ext.integrations = [
         new Integration("bop", include_biomes_o_plenty.toBoolean()),
         new Integration("jade", include_jade.toBoolean()),
+        new Integration("evilcraft", include_evilcraft.toBoolean()),
 ]
