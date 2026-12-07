@@ -11,10 +11,10 @@ dependencies {
 
     if (include_biomes_o_plenty.toBoolean()) {
         bopCompileOnly "maven.modrinth:HXF82T3G:${bop_version}"
+        bopCompileOnly "maven.modrinth:s3dmwKy5:${glitch_core_version}"
 
         if (include_biomes_o_plenty_runtime.toBoolean()) {
             localRuntime "maven.modrinth:HXF82T3G:${bop_version}"
-            localRuntime "maven.modrinth:s3dmwKy5:${glitch_core_version}"
         }
     }
 
@@ -47,6 +47,29 @@ dependencies {
             localRuntime "maven.modrinth:6AQIaxuO:${wthit_version}"
             localRuntime "maven.modrinth:ftdbN0KK:${bad_packets_version}"
         }
+    }
+
+    if (include_survive.toBoolean()) {
+        surviveCompileOnly "maven.modrinth:vg4qcCBb:${survive_version}"
+        surviveCompileOnly "maven.modrinth:EkkPwdCY:${unionlib_version}"
+
+        if (include_survive_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:vg4qcCBb:${survive_version}"
+            localRuntime "maven.modrinth:EkkPwdCY:${unionlib_version}"
+        }
+    }
+
+    if (include_tan.toBoolean()) {
+        tanCompileOnly "maven.modrinth:ge1sOdFH:${tan_version}"
+        tanCompileOnly "maven.modrinth:s3dmwKy5:${glitch_core_version}"
+
+        if (include_tan_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:ge1sOdFH:${tan_version}"
+        }
+    }
+
+    if ((include_tan.toBoolean() && include_tan_runtime.toBoolean()) || (include_biomes_o_plenty.toBoolean() && include_biomes_o_plenty_runtime.toBoolean())) {
+        localRuntime "maven.modrinth:s3dmwKy5:${glitch_core_version}"
     }
 
 }

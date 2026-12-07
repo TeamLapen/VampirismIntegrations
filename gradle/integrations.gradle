@@ -5,4 +5,6 @@ ext.integrations = [
         new Integration("jade", include_jade.toBoolean()),
         new Integration("evilcraft", include_evilcraft.toBoolean()),
         new Integration("wthit", include_wthit.toBoolean()),
+        new Integration("survive", include_survive.toBoolean()),
+        new Integration("tan", include_tan.toBoolean()),
 ]
