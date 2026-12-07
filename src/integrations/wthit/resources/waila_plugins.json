@@ -1,0 +1,10 @@
+{
+  "vampirism_integrations:plugin": {
+    "entrypoints": {
+      "common": "de.teamlapen.vampirism_integrations.wthit.WthitCommonPlugin",
+      "client": "de.teamlapen.vampirism_integrations.wthit.WthitClientPlugin"
+    },
+    "side": "*",
+    "required": ["vampirism"]
+  }
+}

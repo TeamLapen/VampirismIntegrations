@@ -11,24 +11,42 @@ dependencies {
 
     if (include_biomes_o_plenty.toBoolean()) {
         bopCompileOnly "maven.modrinth:HXF82T3G:${bop_version}"
-        localRuntime "maven.modrinth:HXF82T3G:${bop_version}"
-        localRuntime "maven.modrinth:s3dmwKy5:${glitch_core_version}"
+
+        if (include_biomes_o_plenty_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:HXF82T3G:${bop_version}"
+            localRuntime "maven.modrinth:s3dmwKy5:${glitch_core_version}"
+        }
     }
 
-    if (include_biomes_o_plenty.toBoolean() || include_terrablender.toBoolean()) {
+    if ((include_biomes_o_plenty.toBoolean() && include_biomes_o_plenty_runtime.toBoolean()) || include_terrablender.toBoolean()) {
         localRuntime "maven.modrinth:kkmrDlKT:${terrablender_version}"
     }
 
     if (include_jade.toBoolean()) {
         jadeCompileOnly "maven.modrinth:nvQzSEkH:${jade_version}"
-        localRuntime "maven.modrinth:nvQzSEkH:${jade_version}"
+        if (include_jade_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:nvQzSEkH:${jade_version}"
+        }
     }
 
     if (include_evilcraft.toBoolean()) {
         evilcraftCompileOnly "maven.modrinth:3ANq2btA:${evilcraft_version}"
         evilcraftCompileOnly "maven.modrinth:Z9DM0LJ4:${cyclopscore_version}"
-        localRuntime "maven.modrinth:3ANq2btA:${evilcraft_version}"
-        localRuntime "maven.modrinth:Z9DM0LJ4:${cyclopscore_version}"
+
+        if (include_evilcraft_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:3ANq2btA:${evilcraft_version}"
+            localRuntime "maven.modrinth:Z9DM0LJ4:${cyclopscore_version}"
+        }
+    }
+
+    if (include_wthit.toBoolean()) {
+        wthitCompileOnly "maven.modrinth:6AQIaxuO:${wthit_version}"
+        wthitCompileOnly "maven.modrinth:ftdbN0KK:${bad_packets_version}"
+
+        if (include_wthit_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:6AQIaxuO:${wthit_version}"
+            localRuntime "maven.modrinth:ftdbN0KK:${bad_packets_version}"
+        }
     }
 
 }

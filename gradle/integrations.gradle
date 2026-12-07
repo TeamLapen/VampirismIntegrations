@@ -4,4 +4,5 @@ ext.integrations = [
         new Integration("bop", include_biomes_o_plenty.toBoolean()),
         new Integration("jade", include_jade.toBoolean()),
         new Integration("evilcraft", include_evilcraft.toBoolean()),
+        new Integration("wthit", include_wthit.toBoolean()),
 ]
