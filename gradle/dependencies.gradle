@@ -72,4 +72,12 @@ dependencies {
         localRuntime "maven.modrinth:s3dmwKy5:${glitch_core_version}"
     }
 
+    if (include_cold_sweat.toBoolean()) {
+        coldSweatCompileOnly "maven.modrinth:uXhSmPjd:${cold_sweat_version}"
+
+        if (include_cold_sweat_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:uXhSmPjd:${cold_sweat_version}"
+        }
+    }
+
 }

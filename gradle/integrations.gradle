@@ -7,4 +7,5 @@ ext.integrations = [
         new Integration("wthit", include_wthit.toBoolean()),
         new Integration("survive", include_survive.toBoolean()),
         new Integration("tan", include_tan.toBoolean()),
+        new Integration("coldsweat", include_cold_sweat.toBoolean()),
 ]
