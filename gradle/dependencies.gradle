@@ -18,7 +18,7 @@ dependencies {
         }
     }
 
-    if ((include_biomes_o_plenty.toBoolean() && include_biomes_o_plenty_runtime.toBoolean()) || include_terrablender.toBoolean()) {
+    if ((include_biomes_o_plenty.toBoolean() && include_biomes_o_plenty_runtime.toBoolean()) || (include_nyctophobia.toBoolean() && include_nyctophobia_runtime.toBoolean()) || include_terrablender.toBoolean()) {
         localRuntime "maven.modrinth:kkmrDlKT:${terrablender_version}"
     }
 
@@ -111,6 +111,14 @@ dependencies {
 
         if (include_mca_runtime.toBoolean()) {
             localRuntime "maven.modrinth:1W98a849:${mca_version}"
+        }
+    }
+
+    if (include_nyctophobia.toBoolean()) {
+        nyctophobiaCompileOnly "maven.modrinth:k5jeNqWg:${nyctophobia_version}"
+
+        if (include_nyctophobia_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:k5jeNqWg:${nyctophobia_version}"
         }
     }
 

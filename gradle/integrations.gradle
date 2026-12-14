@@ -12,4 +12,5 @@ ext.integrations = [
         new Integration("ctov", include_ctov.toBoolean()),
         new Integration("bettercombat", include_better_combat.toBoolean()),
         new Integration("mca", include_mca.toBoolean()),
+        new Integration("nyctophobia", include_nyctophobia.toBoolean()),
 ]
