@@ -106,4 +106,12 @@ dependencies {
         }
     }
 
+    if (include_mca.toBoolean()) {
+        mcaCompileOnly "maven.modrinth:1W98a849:${mca_version}"
+
+        if (include_mca_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:1W98a849:${mca_version}"
+        }
+    }
+
 }

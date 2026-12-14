@@ -11,4 +11,5 @@ ext.integrations = [
         new Integration("guardvillagers", include_guard_villagers.toBoolean()),
         new Integration("ctov", include_ctov.toBoolean()),
         new Integration("bettercombat", include_better_combat.toBoolean()),
+        new Integration("mca", include_mca.toBoolean()),
 ]
