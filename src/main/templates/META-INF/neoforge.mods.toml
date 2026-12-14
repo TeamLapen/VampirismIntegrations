@@ -15,10 +15,7 @@ description = '''${mod_description}'''
 [[accessTransformers]]
 file = "META-INF/accesstransformer.cfg"
 
-[[mixins]]
-config = "vampirism_integrations.tan.mixins.json"
-requiredMods = ["toughasnails"]
-
+${integration_mixins}
 [[dependencies.${ mod_id }]]
 modId = "neoforge"
 type = "required"
@@ -46,3 +43,4 @@ type = "required"
 versionRange = "[${vampirism_version},)"
 ordering="AFTER"
 side="BOTH"
+${integration_dependencies}

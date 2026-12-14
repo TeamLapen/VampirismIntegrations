@@ -1,16 +1,16 @@
-record Integration(String name, boolean included) {}
+record Integration(String name, String modId, boolean included) {}
 
 ext.integrations = [
-        new Integration("bop", include_biomes_o_plenty.toBoolean()),
-        new Integration("jade", include_jade.toBoolean()),
-        new Integration("evilcraft", include_evilcraft.toBoolean()),
-        new Integration("wthit", include_wthit.toBoolean()),
-        new Integration("survive", include_survive.toBoolean()),
-        new Integration("tan", include_tan.toBoolean()),
-        new Integration("coldsweat", include_cold_sweat.toBoolean()),
-        new Integration("guardvillagers", include_guard_villagers.toBoolean()),
-        new Integration("ctov", include_ctov.toBoolean()),
-        new Integration("bettercombat", include_better_combat.toBoolean()),
-        new Integration("mca", include_mca.toBoolean()),
-        new Integration("nyctophobia", include_nyctophobia.toBoolean()),
+        new Integration("bop", "biomesoplenty", include_biomes_o_plenty.toBoolean()),
+        new Integration("jade", "jade", include_jade.toBoolean()),
+        new Integration("evilcraft", "evilcraft", include_evilcraft.toBoolean()),
+        new Integration("wthit", "wthit", include_wthit.toBoolean()),
+        new Integration("survive", "survive", include_survive.toBoolean()),
+        new Integration("tan", "toughasnails", include_tan.toBoolean()),
+        new Integration("coldsweat", "cold_sweat", include_cold_sweat.toBoolean()),
+        new Integration("guardvillagers", "guardvillagers", include_guard_villagers.toBoolean()),
+        new Integration("ctov", "ctov", include_ctov.toBoolean()),
+        new Integration("bettercombat", "bettercombat", include_better_combat.toBoolean()),
+        new Integration("mca", "mca", include_mca.toBoolean()),
+        new Integration("nyctophobia", "nyctophobia", include_nyctophobia.toBoolean()),
 ]

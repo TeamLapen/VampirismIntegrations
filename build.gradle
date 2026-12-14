@@ -122,7 +122,27 @@ neoForge {
 
 // Mod metadata generation (templates located in root/src/main/templates)
 def generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    def includedIntegrations = integrations.findAll { it.included }
+    // Mixin configs of the included integrations, only applied when the integrated mod is loaded
+    def integrationMixins = includedIntegrations
+            .findAll { file("src/integrations/${it.name}/resources/${integrations_mod_id}.${it.name}.mixins.json").exists() }
+            .collect { """
+[[mixins]]
+config = "${integrations_mod_id}.${it.name}.mixins.json"
+requiredMods = ["${it.modId}"]
+""" }.join('')
+    // The integrated mods of the included integrations as optional dependencies
+    def integrationDependencies = includedIntegrations.collect { """
+[[dependencies.${integrations_mod_id}]]
+modId = "${it.modId}"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+""" }.join('')
     def replaceProperties = [
+            integration_mixins      : integrationMixins,
+            integration_dependencies: integrationDependencies,
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
             neo_version            : neoforge_version,
