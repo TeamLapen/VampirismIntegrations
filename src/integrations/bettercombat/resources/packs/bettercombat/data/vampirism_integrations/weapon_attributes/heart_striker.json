@@ -1,0 +1,44 @@
+{
+  "attributes": {
+    "range_bonus": 0.25,
+    "pose": "bettercombat:pose_two_handed_heavy",
+    "two_handed": true,
+    "category": "heart_striker",
+    "attacks": [
+      {
+        "hitbox": "HORIZONTAL_PLANE",
+        "damage_multiplier": 0.9,
+        "angle": 160,
+        "upswing": 0.6,
+        "animation": "bettercombat:two_handed_slash_horizontal_right",
+        "swing_sound": {
+          "id": "bettercombat:claymore_swing",
+          "pitch": 0.85
+        }
+      },
+      {
+        "hitbox": "HORIZONTAL_PLANE",
+        "damage_multiplier": 0.9,
+        "angle": 160,
+        "upswing": 0.6,
+        "animation": "bettercombat:two_handed_slash_horizontal_left",
+        "swing_sound": {
+          "id": "bettercombat:claymore_swing",
+          "pitch": 0.85
+        }
+      },
+      {
+        "hitbox": "VERTICAL_PLANE",
+        "damage_multiplier": 1.4,
+        "angle": 150,
+        "upswing": 0.65,
+        "movement_speed_multiplier": 0.5,
+        "animation": "bettercombat:two_handed_slam_heavy",
+        "swing_sound": {
+          "id": "bettercombat:claymore_slam",
+          "randomness": 0
+        }
+      }
+    ]
+  }
+}

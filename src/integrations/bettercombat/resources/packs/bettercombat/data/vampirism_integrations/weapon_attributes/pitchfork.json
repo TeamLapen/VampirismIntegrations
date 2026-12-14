@@ -1,0 +1,21 @@
+{
+  "attributes": {
+    "range_bonus": 0.5,
+    "pose": "bettercombat:pose_two_handed_polearm",
+    "two_handed": true,
+    "category": "pitchfork",
+    "attacks": [
+      {
+        "hitbox": "FORWARD_BOX",
+        "damage_multiplier": 0.9,
+        "angle": 0,
+        "upswing": 0.3,
+        "animation": "bettercombat:two_handed_stab_right",
+        "swing_sound": {
+          "id": "bettercombat:spear_stab",
+          "pitch": 1.2
+        }
+      }
+    ]
+  }
+}
