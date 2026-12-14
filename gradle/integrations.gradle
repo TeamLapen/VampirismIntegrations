@@ -10,4 +10,5 @@ ext.integrations = [
         new Integration("coldsweat", include_cold_sweat.toBoolean()),
         new Integration("guardvillagers", include_guard_villagers.toBoolean()),
         new Integration("ctov", include_ctov.toBoolean()),
+        new Integration("bettercombat", include_better_combat.toBoolean()),
 ]

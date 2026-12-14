@@ -96,4 +96,14 @@ dependencies {
         }
     }
 
+    if (include_better_combat.toBoolean()) {
+        bettercombatCompileOnly "maven.modrinth:5sy6g3kz:${better_combat_version}"
+
+        if (include_better_combat_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:5sy6g3kz:${better_combat_version}"
+            localRuntime "maven.modrinth:9s6osm5g:${cloth_config_version}"
+            localRuntime "maven.modrinth:ha1mEyJS:${player_animation_lib_version}"
+        }
+    }
+
 }
