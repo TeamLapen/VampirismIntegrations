@@ -88,4 +88,12 @@ dependencies {
         }
     }
 
+    if (include_ctov.toBoolean()) {
+        ctovCompileOnly "maven.modrinth:fgmhI8kH:${ctov_version}"
+
+        if (include_ctov_runtime.toBoolean()) {
+            localRuntime "maven.modrinth:fgmhI8kH:${ctov_version}"
+        }
+    }
+
 }
