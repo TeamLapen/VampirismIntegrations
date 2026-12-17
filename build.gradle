@@ -138,15 +138,23 @@ neoForge {
 def generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     def includedIntegrations = integrations.findAll { it.included }
     // Mixin configs of the included integrations, only applied when the integrated mod is loaded
-    def integrationMixins = includedIntegrations
+    def mixinIntegrations = includedIntegrations
             .findAll { file("src/integrations/${it.name}/resources/${integrations_mod_id}.${it.name}.mixins.json").exists() }
+    // Mixin configs can only be conditioned on the mod being loaded, not on its version.
+    // With multiple integrations for different versions of the same mod, all their mixins would be applied.
+    mixinIntegrations.groupBy { it.modId }.each { modId, list ->
+        if (list.size() > 1) {
+            throw new GradleException("Integrations ${list*.name} for mod '${modId}' all declare mixin configs, which are not version gated. Only one integration per mod may use mixins.")
+        }
+    }
+    def integrationMixins = mixinIntegrations
             .collect { """
 [[mixins]]
 config = "${integrations_mod_id}.${it.name}.mixins.json"
 requiredMods = ["${it.modId}"]
 """ }.join('')
-    // The integrated mods of the included integrations as optional dependencies
-    def integrationDependencies = includedIntegrations.collect { """
+    // The integrated mods of the included integrations as optional dependencies (once per mod, there can be multiple integrations for different versions of a mod)
+    def integrationDependencies = includedIntegrations.unique(false) { it.modId }.collect { """
 [[dependencies.${integrations_mod_id}]]
 modId = "${it.modId}"
 type = "optional"
@@ -207,6 +215,10 @@ tasks.jar {
     }
 
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    // Integration source sets (e.g. for different versions of the same mod) must not define the same classes, otherwise one would silently be dropped
+    filesMatching('**/*.class') {
+        duplicatesStrategy = DuplicatesStrategy.FAIL
+    }
     // datagen caches
     exclude '**/.cache/**'
 }
