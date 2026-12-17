@@ -93,6 +93,7 @@ dependencies {
 
         if (include_ctov_runtime.toBoolean()) {
             localRuntime "maven.modrinth:fgmhI8kH:${ctov_version}"
+            localRuntime "maven.modrinth:XaDC71GB:${lithostitched_version}"
         }
     }
 
