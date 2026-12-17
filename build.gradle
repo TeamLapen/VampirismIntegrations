@@ -1,9 +1,23 @@
 plugins {
     id 'net.neoforged.moddev' version '2.0.141'
+    id 'maven-publish'
+}
+
+// The CI passes the full version (from the release tag) as integrations_version
+if (!project.hasProperty("integrations_version")) {
+    var tmpVersion = project.minecraft_version + "-" + project.integrations_mod_version
+    if (project.hasProperty("integrations_test_id")) {
+        tmpVersion += "-test." + project.property("integrations_test_id")
+    }
+    ext.integrations_version = tmpVersion
 }
 
 group = project.integrations_group_id
-version = project.integrations_mod_version
+version = project.integrations_version
+
+base {
+    archivesName = project.integrations_mod_name
+}
 
 tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.ALL
@@ -149,7 +163,7 @@ side = "BOTH"
             mod_id                 : integrations_mod_id,
             mod_name               : integrations_mod_name,
             mod_license            : integrations_mod_license,
-            mod_version            : integrations_mod_version,
+            mod_version            : integrations_version,
             mod_authors            : integrations_authors,
             mod_description        : integrations_description,
             mod_issue_tracker      : integrations_issue_tracker,
@@ -208,4 +222,24 @@ tasks.named("sourcesJar", Jar) {
 
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     archiveClassifier.set("sources")
+}
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+            it.artifactId = project.integrations_mod_name
+        }
+    }
+    repositories {
+        def mavenUrl = System.getenv("MAVEN_URL")
+        if (mavenUrl) {
+            maven {
+                url = mavenUrl
+                credentials {
+                    username = System.getenv("MAVEN_USERNAME") ?: ""
+                    password = System.getenv("MAVEN_PASSWORD") ?: ""
+                }
+            }
+        }
+    }
 }
