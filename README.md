@@ -1,7 +1,6 @@
-Vampirism Integrations for MC 1.21 - Latest branch 
-============================================
+Vampirism Integrations for MC 26.1 - Latest branch
+==================================================
 [![](https://cf.way2muchnoise.eu/versions/282433.svg)](https://www.curseforge.com/minecraft/mc-mods/vampirism-integrations)  
-[![forthebadge](https://forthebadge.com/images/badges/built-by-developers.svg)](https://maxanier.de) 
 
 This mod handles integrations or respectively compatibility with other mods.
 
@@ -11,7 +10,19 @@ This mod handles integrations or respectively compatibility with other mods.
 
 While the JEI and GuideAPI integration will stay inside the main mod, any additional compatibility will be implemented here.
 
-Therefore, this mod is only useful if you are using one or more of the supported mods
+Therefore, this mod is only useful if you are using one or more of the supported mods.
+
+## Supported mods
+- [Better Combat](https://modrinth.com/mod/better-combat)
+- [Biomes O' Plenty](https://modrinth.com/mod/biomes-o-plenty)
+- [ChoiceTheorem's Overhauled Village](https://modrinth.com/mod/ct-overhaul-village)
+- [EvilCraft](https://modrinth.com/mod/evilcraft)
+- [Guard Villagers](https://modrinth.com/mod/guard-villagers)
+- [Jade](https://modrinth.com/mod/jade)
+- [MCA Reborn](https://modrinth.com/mod/minecraft-comes-alive-reborn)
+- [Nyctophobia](https://modrinth.com/mod/nyctophobia)
+- [Tough As Nails](https://modrinth.com/mod/tough-as-nails)
+- [WTHIT](https://modrinth.com/mod/wthit)
 
 ## Why is this separate from the main mod
 a) Mod integrations are a lot of work regarding Minecraft updates. If MC updates, but the other mods are not finished yet, I have to uncomment all the relevant parts in Vampirism codes, remove the dependencies and redo all these things once the mod eventually updates.  
