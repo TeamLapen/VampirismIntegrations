@@ -38,7 +38,7 @@ public class MCACompat implements IModCompat {
     @Nullable
     @Override
     public String getAcceptedVersionRange() {
-        return "[7.3.19,)";
+        return "[7.8.1,)";
     }
 
     @Override
