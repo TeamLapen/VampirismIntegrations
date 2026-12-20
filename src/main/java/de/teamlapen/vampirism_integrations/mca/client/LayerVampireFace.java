@@ -2,7 +2,6 @@ package de.teamlapen.vampirism_integrations.mca.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import de.teamlapen.vampirism_integrations.util.REFERENCE;
-import net.conczin.mca.MCAClient;
 import net.conczin.mca.client.model.VillagerOverlayModel;
 import net.conczin.mca.client.render.layer.VillagerLayer;
 import net.conczin.mca.client.resources.EyeTextureLayers;
@@ -23,14 +22,10 @@ public class LayerVampireFace<T extends LivingEntity> extends VillagerLayer<T> {
     }
 
     @Override
-    protected void configureModel(T villager) {
-        this.model.setAllVisible(false);
-        this.model.head.visible = this.getParentModel().head.visible;
-    }
-
-    @Override
-    protected void renderFinal(PoseStack transform, MultiBufferSource provider, int light, T villager, float tickDelta, Visibility visibility) {
-        VillagerLike<?> appearance = MCAClient.resolveVillager(villager);
+    protected void renderLayer(PoseStack transform, MultiBufferSource provider, int light, T villager, VillagerLike<?> appearance, float tickDelta, Visibility visibility) {
+        if (!this.getParentModel().head.visible) {
+            return;
+        }
         int time = villager.tickCount / 2 + (int) (appearance.getGenetics().getGene(Genetics.HEMOGLOBIN) * 65536.0F);
         boolean blink = time % 50 == 1 || time % 57 == 1 || villager.isSleeping() || villager.isDeadOrDying();
         if (blink) { //Don't render vampire eyes when blinking
@@ -38,6 +33,8 @@ public class LayerVampireFace<T extends LivingEntity> extends VillagerLayer<T> {
         }
         ResourceLocation skin = getSkin(appearance);
         if (canUse(skin)) {
+            this.model.setAllVisible(false);
+            this.model.head.visible = true;
             this.renderModel(transform, provider, light, -1, skin, LivingEntityRenderer.getOverlayCoords(villager, 0.0F), visibility);
         }
     }
